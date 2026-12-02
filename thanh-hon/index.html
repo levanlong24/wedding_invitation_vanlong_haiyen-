@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Link LỄ THÀNH HÔN (20.12.2026, tư gia nhà trai).
+       Trang này chỉ chứa ảnh + tiêu đề xem trước khi gửi qua Zalo / Facebook / Messenger,
+       rồi tự chuyển sang thiệp chính với thông tin lễ thành hôn (?le=thanh-hon), giữ nguyên ?to=Tên khách.
+       Nội dung thiệp sửa trong js/config.js → sides['thanh-hon']. -->
+  <title>Văn Long &amp; Hải Yến · Thiệp mời cưới 20.12.2026</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến dự tiệc cưới của chúng mình lúc 16:30, Chủ Nhật 20.12.2026 tại tư gia nhà trai, xóm Trên, thôn Đại Từ, xã Đại Đồng, tỉnh Hưng Yên." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://levanlong24.github.io/wedding_invitation_vanlong_hai_yen/thanh-hon/" />
+  <meta property="og:site_name" content="Thiệp cưới Văn Long &amp; Hải Yến" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Văn Long &amp; Hải Yến · Thiệp mời cưới 20.12.2026" />
+  <meta property="og:description" content="Trân trọng kính mời bạn đến dự tiệc cưới của chúng mình lúc 16:30, Chủ Nhật 20.12.2026 tại tư gia nhà trai, xóm Trên, thôn Đại Từ, xã Đại Đồng, tỉnh Hưng Yên." />
+  <meta property="og:image" content="https://levanlong24.github.io/wedding_invitation_vanlong_hai_yen/images/cover/og-preview.jpg" />
+  <meta property="og:image:secure_url" content="https://levanlong24.github.io/wedding_invitation_vanlong_hai_yen/images/cover/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ảnh cưới Văn Long và Hải Yến" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Văn Long &amp; Hải Yến · Thiệp mời cưới 20.12.2026" />
+  <meta name="twitter:description" content="Trân trọng kính mời bạn đến dự tiệc cưới của chúng mình lúc 16:30, Chủ Nhật 20.12.2026 tại tư gia nhà trai, xóm Trên, thôn Đại Từ, xã Đại Đồng, tỉnh Hưng Yên." />
+  <meta name="twitter:image" content="https://levanlong24.github.io/wedding_invitation_vanlong_hai_yen/images/cover/og-preview.jpg" />
+  <meta name="theme-color" content="#1F1915" />
+  <style>html,body{margin:0;height:100%;background:#1F1915;color:#F7F2EC;font-family:system-ui,sans-serif}
+  a{color:inherit} p{position:fixed;inset:auto 0 40%;text-align:center;opacity:.6;font-size:14px}</style>
+  <script>
+    // Chuyển sang thiệp chính: le=thanh-hon đứng đầu, ?to=Tên khách luôn ở CUỐI link cho dễ sửa tên
+    var q = new URLSearchParams(location.search);
+    q.delete('le');
+    var s = 'le=thanh-hon' + (q.toString() ? '&' + q.toString() : '');
+    location.replace('../' + (s ? '?' + s : '') + location.hash);
+  </script>
+</head>
+<body>
+  <p><a href="../?le=thanh-hon">Mở thiệp cưới</a></p>
+</body>
+</html>
