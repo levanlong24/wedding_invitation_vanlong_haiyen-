@@ -122,22 +122,43 @@ svg .fill { fill: var(--gold); }
 .gate__behind { position: absolute; inset: 0; }
 .gate__behind img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.4) brightness(.55); transform: scale(1.15); transition: transform 3s var(--ease), filter 2s; }
 .gate__light { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; translate: -50% 0; background: linear-gradient(180deg, transparent, var(--gold-2), transparent); opacity: 0; filter: blur(2px); }
+/* Cánh cửa kính hoa sắt: khung sắt đen + kính mờ sáng + hoạ tiết sắt (images/gate/*.svg) */
 .gate__door {
-  position: absolute; top: 0; bottom: 0; width: 50.2%;
-  background:
-    radial-gradient(120% 60% at 50% 50%, rgba(184,151,90,.1), transparent 70%),
-    linear-gradient(180deg, #17140F, #0C0B09);
+  --frame: clamp(9px, 2.4vw, 16px);
+  position: absolute; top: 0; bottom: 0; width: 50.2%; overflow: hidden;
+  background: #2A211A;
+  box-shadow: inset 0 0 0 var(--frame) #241C15, inset 0 0 0 calc(var(--frame) + 2px) #4A3B2C;
   transition: transform 2.2s var(--ease-io);
-  box-shadow: inset 0 0 80px rgba(0,0,0,.7);
 }
 .gate__door--l { left: 0; transform-origin: 0 50%; }
 .gate__door--r { right: 0; transform-origin: 100% 50%; }
-.door-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.door-art * { fill: none; stroke: var(--gold); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.door-art .thin { stroke-opacity: .35; }
-.door-art .draw { stroke-dasharray: var(--len, 2000); stroke-dashoffset: var(--len, 2000); animation: draw 2.6s var(--ease) forwards; animation-delay: var(--dl, 0s); }
+/* kính mờ: ánh sáng trắng ấm xuyên qua, sáng nhất ở giữa */
+.gd-glass {
+  position: absolute; inset: calc(var(--frame) + 2px);
+  background:
+    url("../images/gate/grille.svg") center top / 64px 192px repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 70% at var(--gx, 100%) 45%, #FFFEFA 0%, #F4F0E7 40%, #E2DACB 80%, #CFC5B3 100%);
+}
+.gate__door--l .gd-glass { --gx: 100%; }
+.gate__door--r .gd-glass { --gx: 0%; }
+/* thanh ngang dày giữa cửa */
+.gd-bar { position: absolute; left: 0; right: 0; top: 36%; height: clamp(8px, 1.6vw, 12px); background: linear-gradient(180deg, #3A2D22, #1E1711); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+/* ô trên: vuông lồng tròn */
+.gd-top, .gd-emblem { position: absolute; left: 50%; translate: -50% 0; background: center / contain no-repeat; }
+.gd-top { top: 12%; width: min(52%, 150px); aspect-ratio: 1; background-image: url("../images/gate/top.svg"); }
+/* huy hiệu bát giác chữ Ψ */
+.gd-emblem { top: 56%; width: min(62%, 180px); aspect-ratio: 140 / 160; background-image: url("../images/gate/emblem.svg"); }
+/* nền sáng phía sau 2 hoạ tiết lớn để nổi rõ trên chấn song */
+.gd-top::before, .gd-emblem::before { content: ''; position: absolute; inset: 4%; z-index: -1; background: radial-gradient(circle, #FBF8F1 55%, rgba(251,248,241,0) 72%); }
+.gd-top, .gd-emblem { isolation: isolate; }
+/* vệt nắng chéo lướt qua mặt kính */
+.gd-shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,250,235,.55) 48%, transparent 60%); background-size: 300% 100%; animation: glassShine 7s ease-in-out infinite 1.5s; mix-blend-mode: soft-light; }
+@keyframes glassShine { 0% { background-position: 100% 0; } 60%, 100% { background-position: -100% 0; } }
+.gate__door--r .gd-shine { animation-delay: 2s; }
+/* khung trong của cửa (đường sắt mảnh) */
+.gate__door::after { content: ''; position: absolute; inset: calc(var(--frame) + 10px); border: 2px solid #2A211A; opacity: .75; pointer-events: none; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-.gate__door--r .door-art { transform: scaleX(-1); }
 
 .gate__content {
   position: absolute; inset: 0; z-index: 2;
@@ -145,14 +166,16 @@ svg .fill { fill: var(--gold); }
   padding: 24px; text-align: center; color: var(--ivory);
   transition: opacity .8s, transform 1.2s var(--ease);
 }
-.gate__eyebrow { font-size: .74rem; letter-spacing: .5em; color: var(--gold-2); animation: rise 1.4s var(--ease) both .6s; }
-.gate__names { font-family: var(--f-display); font-style: italic; font-size: clamp(2.2rem, 9vw, 3.8rem); line-height: 1.1; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .3em; animation: rise 1.4s var(--ease) both .8s; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
-.gate__names em { font-family: var(--f-script); font-style: normal; color: var(--gold-2); font-size: .9em; }
-.gate__date { font-size: .9rem; letter-spacing: .4em; color: var(--gold-2); animation: rise 1.4s var(--ease) both 1s; }
+.gate__content::before { content: ''; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(130vw, 820px); height: min(82vh, 720px); translate: -50% -50%; background: radial-gradient(closest-side, rgba(252,250,244,.92) 0%, rgba(252,250,244,.72) 50%, rgba(252,250,244,0) 100%); pointer-events: none; }
+.gate__content { isolation: isolate; }
+.gate__eyebrow { font-size: .74rem; letter-spacing: .5em; color: var(--gold-3); font-weight: 600; animation: rise 1.4s var(--ease) both .6s; }
+.gate__names { font-family: var(--f-display); font-style: italic; font-size: clamp(2.2rem, 9vw, 3.8rem); line-height: 1.1; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .3em; animation: rise 1.4s var(--ease) both .8s; color: #241C15; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.gate__names em { font-family: var(--f-script); font-style: normal; color: var(--gold-3); font-size: .9em; }
+.gate__date { font-size: .9rem; letter-spacing: .4em; color: var(--gold-3); font-weight: 600; animation: rise 1.4s var(--ease) both 1s; }
 .gate__to { margin-top: 6px; display: flex; flex-direction: column; animation: rise 1.4s var(--ease) both 1.4s; }
-.gate__to span { font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; opacity: .7; }
-.gate__to strong { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: clamp(1.4rem, 5vw, 1.9rem); color: var(--gold-2); }
-.gate__hint { font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; opacity: .6; animation: rise 1.4s var(--ease) both 1.7s, breathe 2.6s ease-in-out infinite 3s; }
+.gate__to span { font-size: .78rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: #3A2D22; opacity: .8; }
+.gate__to strong { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: clamp(1.4rem, 5vw, 1.9rem); color: var(--gold-3); }
+.gate__hint { font-size: .74rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: #3A2D22; opacity: .7; animation: rise 1.4s var(--ease) both 1.7s, breathe 2.6s ease-in-out infinite 3s; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(4px); } }
 @keyframes breathe { 50% { opacity: .25; } }
 

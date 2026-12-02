@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <!-- ?v=30: đổi số này mỗi khi sửa CSS/JS để trình duyệt khách không dùng bản cũ trong cache -->
-  <link rel="stylesheet" href="css/style.css?v=34" />
+  <link rel="stylesheet" href="css/style.css?v=35" />
 </head>
 
 <!-- =====================================================================
@@ -59,12 +59,25 @@
     </symbol>
   </svg>
 
-  <!-- ============ 0. MÀN MỞ THIỆP: CÁNH CỔNG LÂU ĐÀI ============ -->
+  <!-- ============ 0. MÀN MỞ THIỆP: CỬA KÍNH HOA SẮT (theo cửa Đại học Tổng hợp trong ảnh cưới) ============
+       Hoạ tiết sắt: images/gate/grille.svg (chấn song), top.svg (ô trên), emblem.svg (huy hiệu Ψ) -->
   <div class="gate" id="opening" role="dialog" aria-label="Mở thiệp cưới">
     <div class="gate__behind"><img src="images/opening-background/background.jpg" alt="" /></div>
     <div class="gate__light" aria-hidden="true"></div>
-    <div class="gate__door gate__door--l"><svg class="door-art" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-    <div class="gate__door gate__door--r"><svg class="door-art" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <div class="gate__door gate__door--l" aria-hidden="true">
+      <span class="gd-glass"></span>
+      <span class="gd-top"></span>
+      <span class="gd-bar"></span>
+      <span class="gd-emblem"></span>
+      <span class="gd-shine"></span>
+    </div>
+    <div class="gate__door gate__door--r" aria-hidden="true">
+      <span class="gd-glass"></span>
+      <span class="gd-top"></span>
+      <span class="gd-bar"></span>
+      <span class="gd-emblem"></span>
+      <span class="gd-shine"></span>
+    </div>
 
     <div class="gate__content">
       <p class="cinzel gate__eyebrow">The Wedding of</p>
@@ -377,6 +390,6 @@
   <!-- Thư viện tạo mã QR (chạy ngay trên máy khách, không gửi dữ liệu đi đâu) -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <script src="js/config.js?v=31"></script>
-  <script src="js/main.js?v=33"></script>
+  <script src="js/main.js?v=35"></script>
 </body>
 </html>

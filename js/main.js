@@ -69,7 +69,7 @@
   }
 
   /* ---------------------------------------------------------------
-     3. Hoạ tiết: cánh cổng Art Deco + huy hiệu
+     3. Hoạ tiết: huy hiệu trên cửa kính
      --------------------------------------------------------------- */
   const NS = 'http://www.w3.org/2000/svg';
   const mk = (tag, attrs, cls) => {
@@ -78,20 +78,6 @@
     if (cls) el.setAttribute('class', cls);
     return el;
   };
-  $$('.door-art').forEach((svg) => {
-    // Khung viền, vòm trên, tia mặt trời toả ra, các thanh dọc, hình thoi — vẽ dần khi mở trang
-    const add = (el, len, dl) => { el.style.setProperty('--len', len); el.style.setProperty('--dl', `${dl}s`); svg.append(el); };
-    add(mk('rect', { x: 14, y: 14, width: 172, height: 572 }, 'draw'), 5000, 0);
-    add(mk('rect', { x: 24, y: 24, width: 152, height: 552 }, 'draw thin'), 5000, 0.2);
-    add(mk('path', { d: 'M40 300V140A60 60 0 0 1 160 140V300Z' }, 'draw'), 3000, 0.4);
-    for (let i = 0; i <= 12; i++) {
-      const a = Math.PI + (Math.PI * i) / 12;
-      add(mk('line', { x1: 100, y1: 300, x2: 100 + Math.cos(a) * 58, y2: 300 + Math.sin(a) * 150 }, 'draw thin'), 1200, 0.6 + i * 0.05);
-    }
-    [60, 80, 100, 120, 140].forEach((x, i) => add(mk('line', { x1: x, y1: 330, x2: x, y2: 560 }, 'draw thin'), 1200, 0.9 + i * 0.08));
-    add(mk('path', { d: 'M100 400l24 40-24 40-24-40z' }, 'draw'), 800, 1.3);
-    add(mk('path', { d: 'M40 320h120M40 576h120' }, 'draw'), 2000, 1.1);
-  });
   const rays = $('.medallion__rays');
   for (let i = 0; i < 36; i++) {
     const a = (Math.PI * 2 * i) / 36;
