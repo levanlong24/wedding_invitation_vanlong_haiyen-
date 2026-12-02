@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <!-- ?v=30: đổi số này mỗi khi sửa CSS/JS để trình duyệt khách không dùng bản cũ trong cache -->
-  <link rel="stylesheet" href="css/style.css?v=35" />
+  <link rel="stylesheet" href="css/style.css?v=36" />
 </head>
 
 <!-- =====================================================================
@@ -114,27 +114,31 @@
     </ul>
   </nav>
 
-  <!-- ============ 1. ẢNH BÌA: KHUNG CỬA VÒM ============
-       Ảnh lấy từ js/config.js → heroSlides -->
+  <!-- ============ 1. ẢNH BÌA: TRÌNH CHIẾU TOÀN MÀN HÌNH ============
+       Ảnh lấy từ js/config.js → heroSlides (thêm position: '50% 30%' cho ảnh nào cần chỉnh phần được giữ lại) -->
   <header class="hero onyx" id="home">
-    <div class="hero__rays" aria-hidden="true"></div>
+    <div class="hero__media" id="heroArch"><div class="hero__slides" id="heroSlides"></div></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__border" aria-hidden="true">
+      <svg class="corner corner--tl"><use href="#corner" /></svg>
+      <svg class="corner corner--tr"><use href="#corner" /></svg>
+      <svg class="corner corner--bl"><use href="#corner" /></svg>
+      <svg class="corner corner--br"><use href="#corner" /></svg>
+    </div>
     <div class="hero__inner">
       <p class="cinzel hero__eyebrow hero__in" style="--d:.2s">The wedding of</p>
-      <h1 class="hero__name hero__name--l hero__in" style="--d:.5s" data-cfg="groom.short">Văn Long</h1>
-      <div class="hero__arch" id="heroArch">
-        <div class="hero__slides" id="heroSlides"></div>
-        <svg class="hero__frame" viewBox="0 0 300 450" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M6 446V150A144 144 0 0 1 294 150V446Z" />
-          <path d="M16 436V150A134 134 0 0 1 284 150V436Z" />
-        </svg>
-      </div>
-      <h1 class="hero__name hero__name--r hero__in" style="--d:.7s" data-cfg="bride.short">Hải Yến</h1>
-      <div class="hero__meta hero__in" style="--d:.9s">
+      <h1 class="hero__names">
+        <span class="hero__in" style="--d:.45s" data-cfg="groom.short">Văn Long</span>
+        <em class="hero__in" style="--d:.6s">&amp;</em>
+        <span class="hero__in" style="--d:.75s" data-cfg="bride.short">Hải Yến</span>
+      </h1>
+      <div class="hero__meta hero__in" style="--d:.95s">
         <svg class="fleuron"><use href="#fleuron" /></svg>
         <p class="cinzel hero__date" data-cfg="dateDots">20 · 12 · 2026</p>
         <p class="hero__place" data-cfg="city">Hưng Yên</p>
       </div>
     </div>
+    <div class="hero__dots" id="heroDots" aria-hidden="true"></div>
     <a href="#invite" class="hero__scroll" aria-label="Cuộn xuống"><span></span></a>
   </header>
 
@@ -389,7 +393,7 @@
 
   <!-- Thư viện tạo mã QR (chạy ngay trên máy khách, không gửi dữ liệu đi đâu) -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-  <script src="js/config.js?v=31"></script>
-  <script src="js/main.js?v=35"></script>
+  <script src="js/config.js?v=36"></script>
+  <script src="js/main.js?v=36"></script>
 </body>
 </html>

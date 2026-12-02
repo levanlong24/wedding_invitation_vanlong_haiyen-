@@ -128,6 +128,8 @@
     });
     slides[0].load();
     if (slides[1]) slides[1].load();
+    const dots = $('#heroDots');
+    if (slides.length > 1) dots.innerHTML = slides.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join('');
     let cur = 0, timer = null;
     const next = () => {
       const n = (cur + 1) % slides.length;
@@ -137,6 +139,7 @@
       const img = slides[n].img;
       img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
       slides[n].el.classList.add('is-active');
+      $$('i', dots).forEach((d, k) => d.classList.toggle('is-on', k === n));
       cur = n;
     };
     return { start() { if (slides.length > 1 && !timer) timer = setInterval(() => { if (!document.hidden) next(); }, interval); } };
@@ -460,7 +463,7 @@
     storyLine.style.setProperty('--p', String(clamp((vh * 0.6 - sr.top) / sr.height)));
     if (!reduceMotion) {
       const hp = clamp(scrollY / vh);
-      heroArch.style.transform = `translateY(${hp * 60}px) scale(${1 - hp * 0.06})`;
+      heroArch.style.transform = `translateY(${hp * 30}%) scale(${1 + hp * 0.08})`; // ảnh trôi chậm hơn khi cuộn
       plx.forEach((img) => {
         const r = img.closest('picture').parentElement.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) return;
