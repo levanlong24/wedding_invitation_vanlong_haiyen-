@@ -93,7 +93,7 @@ window.WEDDING = {
   ],
 
   /* ---------- ALBUM ẢNH ----------
-     Thêm/bớt dòng tùy ý. Bấm vào ảnh trên thiệp để xem phóng to. */
+     Thêm/bớt dòng tùy ý. Nên để số ảnh chia hết cho 4 (vd 12, 16, 20) để hàng cuối luôn đủ ảnh. */
   album: [
     'images/album/album1.jpg', 'images/album/album2.jpg', 'images/album/album3.jpg',
     'images/album/album4.jpg', 'images/album/album5.jpg', 'images/album/album6.jpg',

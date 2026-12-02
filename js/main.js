@@ -369,8 +369,8 @@
   });
 
   const accounts = [
-    { key: 'groom', who: 'Mừng cưới chú rể' },
-    { key: 'bride', who: 'Mừng cưới cô dâu' },
+    { key: 'groom', who: 'Mừng cưới chú rể', role: 'chú rể' },
+    { key: 'bride', who: 'Mừng cưới cô dâu', role: 'cô dâu' },
   ].map((a) => ({ ...a, ...(C.bank && C.bank[a.key]) })).filter((a) => a.number || a.qr);
   // Link nhà gái hiện QR cô dâu trước, link nhà trai hiện QR chú rể trước
   if (C.gift === 'bride') accounts.reverse();
@@ -379,13 +379,37 @@
   giftGrid.innerHTML = accounts.map((a, i) => `
     <article class="qr-card rv" data-rv="zoom" style="transition-delay:${i * 0.15}s">
       ${CORNERS}
-      <p class="label">${esc(a.who)}</p>
-      <p class="qr-card__who" data-name>${esc(a.key === 'groom' ? C.groom.full : C.bride.full)}</p>
-      <div class="qr-card__qr" data-qr="${i}"><span class="qr-card__scan"></span></div>
-      <p class="qr-card__bank">${esc(a.bank)}</p>
-      <p class="qr-card__owner">${esc(a.owner)}</p>
-      <div class="qr-card__actions"><a class="btn btn--line btn--sm" data-save="${i}" hidden>Lưu ảnh QR</a></div>
+      <div class="qr-card__inner" id="qrInner${i}" inert>
+        <p class="label">${esc(a.who)}</p>
+        <p class="qr-card__who" data-name>${esc(a.key === 'groom' ? C.groom.full : C.bride.full)}</p>
+        <div class="qr-card__qr" data-qr="${i}"><span class="qr-card__scan"></span></div>
+        <p class="qr-card__bank">${esc(a.bank)}</p>
+        <p class="qr-card__owner">${esc(a.owner)}</p>
+        <div class="qr-card__actions"><a class="btn btn--line btn--sm" data-save="${i}" hidden>Lưu ảnh QR</a></div>
+      </div>
+      <button class="qr-cover" type="button" aria-expanded="false" aria-controls="qrInner${i}">
+        <span class="qr-cover__door qr-cover__door--l" aria-hidden="true"></span>
+        <span class="qr-cover__door qr-cover__door--r" aria-hidden="true"></span>
+        <span class="qr-cover__face">
+          <span class="qr-cover__seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5"/><path d="M2.5 9h19V6.5h-19zM12 6.5v14"/><path d="M12 6.5S10.6 2.8 8.3 3.1C6.4 3.4 6.8 6.5 12 6.5zM12 6.5s1.4-3.7 3.7-3.4c1.9.3 1.5 3.4-3.7 3.4z"/></svg></span>
+          <span class="qr-cover__small">Tặng quà cho</span>
+          <span class="qr-cover__role">${esc(a.role)}</span>
+          <span class="qr-cover__tap">Chạm để mở</span>
+        </span>
+      </button>
     </article>`).join('');
+
+  // Bấm "Tặng quà cho ..." → hai cánh cửa nhỏ mở ra, mã QR hiện dần
+  $$('.qr-cover', giftGrid).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.qr-card');
+      if (card.classList.contains('is-open')) return;
+      card.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      $('.qr-card__inner', card).inert = false;
+      setTimeout(() => card.classList.add('is-done'), reduceMotion ? 0 : 1700);
+    });
+  });
 
   const fileName = (a) => `QR-mung-cuoi-${a.key === 'groom' ? C.groom.short : C.bride.short}`.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/\s+/g, '-');
   const showQR = (i, src, a) => {
