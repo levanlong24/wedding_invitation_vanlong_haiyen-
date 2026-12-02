@@ -120,7 +120,7 @@ svg .fill { fill: var(--gold); }
    ===================================================================== */
 .gate { position: fixed; inset: 0; z-index: 100; perspective: 1800px; overflow: hidden; background: var(--onyx); transition: opacity 1.2s var(--ease), visibility 1.2s; }
 .gate__behind { position: absolute; inset: 0; }
-.gate__behind img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.4) brightness(.55); transform: scale(1.15); transition: transform 3s var(--ease), filter 2s; }
+.gate__behind img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform-origin: 50% 100%; filter: sepia(.4) brightness(.55); transform: scale(1.15); transition: transform 3s var(--ease), filter 2s; }
 .gate__light { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; translate: -50% 0; background: linear-gradient(180deg, transparent, var(--gold-2), transparent); opacity: 0; filter: blur(2px); }
 /* Cánh cửa kính hoa sắt: khung sắt đen + kính mờ sáng + hoạ tiết sắt (images/gate/*.svg) */
 .gate__door {

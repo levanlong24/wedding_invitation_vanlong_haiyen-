@@ -50,14 +50,15 @@ window.WEDDING = {
      ⚠️ Tên file phân biệt HOA/thường khi đưa lên mạng (.JPG khác .jpg). */
   heroSlides: [
     // position: phần ảnh được giữ lại khi ảnh dọc hiện trên màn hình ngang (máy tính). '50% 70%' = ưu tiên phía dưới
-    { src: 'images/slide/slide1.jpg', position: '50% 72%' },
+    { src: 'images/slide/slide6.jpg', position: '50% 52%' },
+    { src: 'images/slide/slide9.jpg', position: '50% 20%' },
+    { src: 'images/slide/slide8.jpg', position: '50% 32%' },
+    { src: 'images/slide/slide4.jpg', position: '50% 62%' },
     { src: 'images/slide/slide2.jpg', position: '50% 78%' },
     { src: 'images/slide/slide3.jpg', position: '50% 68%' },
-    { src: 'images/slide/slide4.jpg', position: '50% 62%' },
     { src: 'images/slide/slide5.jpg', position: '50% 68%' },
-    { src: 'images/slide/slide6.jpg', position: '50% 52%' },
     { src: 'images/slide/slide7.jpg', position: '50% 66%' },
-    { src: 'images/slide/slide8.jpg', position: '50% 32%' },
+    { src: 'images/slide/slide1.jpg', position: '50% 72%' },
   ],
   heroMode: 'marquee',    // 'slide'   = từng ảnh toàn màn hình trượt ngang, lặp vô tận
                           // 'marquee' = dải nhiều ảnh trôi ngang liên tục không dừng
@@ -107,7 +108,7 @@ window.WEDDING = {
   /* ---------- NGÀY CƯỚI ----------
      Giờ chính lễ / tiệc — dùng cho đồng hồ đếm ngược, lịch, tiêu đề.
      Định dạng: 'YYYY-MM-DDTHH:mm:00+07:00' (giữ nguyên +07:00 = giờ Việt Nam) */
-  date: '2026-12-20T12:00:00+07:00',            // Hôn lễ 12:00 ngày 20/12/2026
+  date: '2026-12-20T12:30:00+07:00',            // Hôn lễ 12:30 ngày 20/12/2026
   lunar: 'Tức ngày 12 tháng 11 năm Bính Ngọ',   // ⚠️ Nhớ kiểm tra lại ngày âm lịch
   rsvpDeadline: '10.12.2026',                   // Hạn khách xác nhận tham dự
 
@@ -126,7 +127,7 @@ window.WEDDING = {
       icon: 'rings',
       title: 'Lễ Vu Quy',
       host: 'Tại nhà gái',
-      date: '2026-12-19T16:00:00+07:00',
+      date: '2026-12-19T11:00:00+07:00',
       lunar: 'Tức ngày 11 tháng 11 năm Bính Ngọ',   // ⚠️ Nhớ kiểm tra lại ngày âm lịch
       place: 'Tư gia nhà gái',
       address: 'Xã Tiên Tiến, tỉnh Hưng Yên',
@@ -137,7 +138,7 @@ window.WEDDING = {
       icon: 'home',
       title: 'Lễ Thành Hôn',
       host: 'Tại nhà trai',
-      date: '2026-12-20T16:30:00+07:00',
+      date: '2026-12-20T12:30:00+07:00',
       place: 'Tư gia nhà trai',
       address: 'Xóm Trên, thôn Đại Từ, xã Đại Đồng, tỉnh Hưng Yên',
       directions: false,
